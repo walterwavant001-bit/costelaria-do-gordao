@@ -1,5 +1,5 @@
 // Peças pequenas reaproveitadas pela página e pelo painel.
-import { esc } from '../utils.js';
+import { esc } from '../utils.js?v=6';
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -76,7 +76,7 @@ export function toast(message, type = 'ok') {
 
 /** Brasas subindo no fundo do topo (canvas leve, pausa fora da tela). */
 export function embers(canvas, { dense = false } = {}) {
-  if (!canvas || reducedMotion()) return;
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let w, h, parts, raf, visible = true;
   const dpr = Math.min(2, window.devicePixelRatio || 1);

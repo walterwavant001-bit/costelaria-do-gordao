@@ -1,7 +1,7 @@
 // Fundo de imagens que acompanha a página inteira + movimento de "folha"
 // nas imagens: balançam de leve sozinhas e inclinam/deslizam ao rolar.
-import { esc } from '../utils.js';
-import { reducedMotion } from './ui.js';
+import { esc } from '../utils.js?v=6';
+import { reducedMotion } from './ui.js?v=6';
 
 let rafId = null;
 let leaves = [];
@@ -39,7 +39,6 @@ export function setupLeafMotion(root = document) {
     kind: el.dataset.leaf,
     seed: Number(el.dataset.seed ?? i * 2.3),
   }));
-  if (reducedMotion()) return;
   cancelAnimationFrame(rafId);
   const tick = (now) => {
     if (!document.hidden) frame(now / 1000);
@@ -52,13 +51,15 @@ function frame(t) {
   const vh = window.innerHeight;
   for (const { el, kind, seed } of leaves) {
     if (kind === 'bg') {
-      // fundo: balanço lento e amplo, desce um pouco com a rolagem
+      // fundo: a foto das carnes respira (aproxima e afasta), passeia e balança devagar
       const s = window.scrollY / Math.max(1, document.documentElement.scrollHeight - vh);
-      const rot = Math.sin(t * 0.35 + seed) * 1.1 + Math.sin(s * Math.PI * 4) * 0.8;
-      const x = Math.sin(t * 0.25 + seed) * 14 + Math.sin(s * Math.PI * 3) * 10;
-      const y = Math.cos(t * 0.3 + seed) * 10 - s * 40;
+      const rot = Math.sin(t * 0.3 + seed) * 1.6 + Math.sin(s * Math.PI * 4) * 1;
+      const x = Math.sin(t * 0.22 + seed) * 26 + Math.sin(s * Math.PI * 3) * 14;
+      const y = Math.cos(t * 0.27 + seed) * 18 - s * 40;
+      const z = 1.06 + (Math.sin(t * 0.35 + seed) * 0.5 + 0.5) * 0.1;
       el.style.rotate = `${rot.toFixed(3)}deg`;
       el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      el.style.scale = z.toFixed(4);
       continue;
     }
     const r = el.getBoundingClientRect();
@@ -88,7 +89,6 @@ export function setupScene(scene) {
   const fires = [...scene.querySelectorAll('[data-fire]')].map(setupFire).filter(Boolean);
   const chopps = scene.querySelector('[data-group="chopps"]');
   const gordao = scene.querySelector('[data-group="gordao"]');
-  if (reducedMotion()) return;
   let tx = 0, ty = 0, cx = 0, cy = 0, active = false, last = 0, lastP = 0;
   const set = (x, y) => { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y)); active = true; last = performance.now(); };
 
@@ -160,7 +160,7 @@ function clinkCurve(p) {
 /** Espuma e brilho por cima da arte (canvas do tamanho da cena). */
 function foamCanvas(canvas) {
   const none = { burst() {}, twinkle() {} };
-  if (!canvas || reducedMotion()) return none;
+  if (!canvas) return none;
   const ctx = canvas.getContext('2d');
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   let w = 0, h = 0, parts = [], raf = 0;

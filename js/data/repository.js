@@ -1,8 +1,8 @@
 // Todas as regras de cadastro e edição ficam aqui.
 // A página pública e o painel só falam com este repositório.
 
-import { createDefaultState, SCHEMA_VERSION, REVIEW_STATUS, IMAGE_KINDS } from './schema.js';
-import { ValidationError, uid, parsePrice, isSafeImageSrc } from '../utils.js';
+import { createDefaultState, SCHEMA_VERSION, REVIEW_STATUS, IMAGE_KINDS } from './schema.js?v=6';
+import { ValidationError, uid, parsePrice, isSafeImageSrc } from '../utils.js?v=6';
 
 const clone = (v) => structuredClone(v);
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;

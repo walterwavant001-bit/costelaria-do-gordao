@@ -1,9 +1,9 @@
 // Página pública.
-import { getRepository, showDemoBanner } from './data/store.js';
-import * as S from './components/sections.js';
-import { setupReveal, animateCount, embers, toast, icon } from './components/ui.js';
-import { setupBackdrop, setupLeafMotion, setupScene } from './components/motion.js';
-import { ValidationError } from './utils.js';
+import { getRepository, showDemoBanner } from './data/store.js?v=6';
+import * as S from './components/sections.js?v=6';
+import { setupReveal, animateCount, embers, toast, icon } from './components/ui.js?v=6';
+import { setupBackdrop, setupLeafMotion, setupScene } from './components/motion.js?v=6';
+import { ValidationError } from './utils.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 let repo;

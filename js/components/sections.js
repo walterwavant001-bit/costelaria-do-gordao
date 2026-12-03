@@ -1,7 +1,7 @@
 // Cada seção da página é uma função: recebe os dados e devolve o HTML.
-import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js';
-import { icon, stars } from './ui.js';
-import { openStatus, hoursRows, hasDetailedHours } from './hours.js';
+import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js?v=6';
+import { icon, stars } from './ui.js?v=6';
+import { openStatus, hoursRows, hasDetailedHours } from './hours.js?v=6';
 
 const photos = (s) => s.gallery.filter((g) => g.src);
 const priceText = ({ min, max }) => (min != null && max != null ? `${formatPriceShort(min)} a ${formatPriceShort(max)}` : 'A informar');

@@ -2,8 +2,8 @@
 // Para trocar por banco de dados: troque BrowserBackend por
 // new ApiBackend('https://sua-api.com', { token }).
 
-import { Repository } from './repository.js';
-import { BrowserBackend, MemoryBackend, loadPublishedFile } from './backends.js';
+import { Repository } from './repository.js?v=6';
+import { BrowserBackend, MemoryBackend, loadPublishedFile } from './backends.js?v=6';
 
 /** ?demo no endereço: abre com dados INVENTADOS (data/demo.json), só na memória. */
 export const isDemo = typeof location !== 'undefined' && new URLSearchParams(location.search).has('demo');
