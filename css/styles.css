@@ -372,6 +372,19 @@ main { overflow-x: clip; }
 .scene__layer[data-mask] { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .scene__live { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
 .live { position: absolute; display: block; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.fire { position: absolute; display: block; pointer-events: none; mix-blend-mode: screen; filter: url(#fogo-flui) brightness(1.2) saturate(1.15);
+  transform-origin: 50% 100%; animation: chama 1.5s ease-in-out infinite alternate; will-change: transform, opacity; }
+.scene__lights { position: absolute; inset: 0; z-index: 7; pointer-events: none; will-change: transform; }
+.bulb { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 252, 230, 0.95) 0, rgba(255, 214, 130, 0.65) 14%, rgba(255, 160, 60, 0.22) 40%, transparent 68%);
+  animation: lampada var(--d, 2s) ease-in-out infinite alternate; }
+@keyframes chama {
+  0% { opacity: 0.7; transform: scale(1, 1) translateY(0); }
+  35% { opacity: 1; transform: scale(1.02, 1.07) translateY(-1.5%) skewX(-1.5deg); }
+  70% { opacity: 0.85; transform: scale(0.99, 1.03) translateY(-0.5%) skewX(1.8deg); }
+  100% { opacity: 1; transform: scale(1.01, 1.09) translateY(-2%); }
+}
+@keyframes lampada { 0% { opacity: 0.4; scale: 0.8; } 60% { opacity: 1; scale: 1.1; } 100% { opacity: 0.75; scale: 0.95; } }
 .scene__foam { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
 .scene__part { inset: auto; display: block; user-select: none; -webkit-user-drag: none; }
 .scene__layer img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }

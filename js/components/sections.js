@@ -45,16 +45,30 @@ const ART_PARTS = [
 ];
 
 // Muda este número quando trocar as imagens da arte: força o navegador a baixar de novo.
-const ART_V = '2';
+const ART_V = '3';
 
 // Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
 const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
+// Chamas recortadas (img/fogo) e lâmpadas acesas da arte, em %.
+const FIRE = {"fogo-esq": {"group": "fundo", "x": 0.0, "y": 3.086, "w": 23.908, "h": 35.494}, "fogo-topo": {"group": "gordao", "x": 58.12, "y": 0.0, "w": 17.312, "h": 7.716}, "fogo-emblema": {"group": "gordao", "x": 49.299, "y": 41.512, "w": 5.771, "h": 6.944}, "fogo-brasa": {"group": "costela", "x": 0.0, "y": 62.886, "w": 36.274, "h": 6.944}, "fogo-chao": {"group": "costela", "x": 46.991, "y": 70.988, "w": 13.603, "h": 7.33}};
+const BULBS = [{"x": 4.95, "y": 14.2, "r": 1.49}, {"x": 15.68, "y": 16.05, "r": 1.32}, {"x": 76.73, "y": 10.65, "r": 1.32}, {"x": 82.01, "y": 9.57, "r": 1.49}, {"x": 94.88, "y": 5.56, "r": 1.65}, {"x": 89.6, "y": 8.02, "r": 0.99}, {"x": 95.31, "y": 3.38, "r": 1.0}, {"x": 99.65, "y": 25.39, "r": 1.4}, {"x": 95.38, "y": 25.51, "r": 1.4}, {"x": 88.02, "y": 26.73, "r": 1.73}, {"x": 88.33, "y": 31.87, "r": 1.07}, {"x": 91.44, "y": 31.9, "r": 1.15}, {"x": 95.57, "y": 31.95, "r": 1.0}, {"x": 93.68, "y": 33.12, "r": 1.0}, {"x": 97.87, "y": 37.08, "r": 1.0}, {"x": 88.72, "y": 41.49, "r": 1.07}];
 const LIVE_GROUP = { costela: 'gordao', caneca: 'gordao', boca: 'gordao', 'copo-esq': 'chopps', 'copo-dir': 'chopps' };
 // arte sem a costela da mão, a caneca e os copos (as peças vivas vêm por cima)
 const baseSrc = (src) => src.replace(/\.webp$/, `-base.webp?v=${ART_V}`);
 
+function fireHtml(group) {
+  return Object.entries(FIRE).filter(([, f]) => f.group === group).map(([n, f], i) =>
+    `<img class="fire" src="img/fogo/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;animation-delay:${(-i * 0.37).toFixed(2)}s">`).join('');
+}
+
+function bulbsHtml() {
+  return BULBS.map((b, i) => `<span class="bulb" style="left:${b.x}%;top:${b.y}%;width:${Math.max(2.6, b.r * 7).toFixed(2)}%;--d:${(1.4 + ((i * 7) % 10) / 6).toFixed(2)}s;animation-delay:${(-((i * 13) % 17) / 6).toFixed(2)}s"></span>`).join('');
+}
+
+const hasOverlay = (group) => Object.values(LIVE_GROUP).includes(group) || Object.values(FIRE).some((f) => f.group === group);
+
 function liveHtml(group) {
-  return Object.entries(LIVE).filter(([n]) => LIVE_GROUP[n] === group).map(([n, b]) =>
+  return fireHtml(group) + Object.entries(LIVE).filter(([n]) => LIVE_GROUP[n] === group).map(([n, b]) =>
     `<img class="live live--${n}" data-live="${n}" src="img/vivo/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;transform-origin:${b.ox}% ${b.oy}%">`).join('');
 }
 
@@ -69,8 +83,15 @@ export function renderHero(s) {
     ${p.box
       ? `<img class="scene__layer scene__part" src="img/partes/${p.name}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" data-depth="${p.depth}" data-seed="${n * 1.9}" style="left:${p.box.x}%;top:${p.box.y}%;width:${p.box.w}%;height:${p.box.h}%">`
       : `<div class="scene__layer scene__layer--${p.name}" data-depth="${p.depth}" data-seed="${n * 1.9}"><img src="${esc(baseSrc(hero.src))}" alt="${esc(hero.alt)}" fetchpriority="high" draggable="false"></div>`}
-    ${Object.values(LIVE_GROUP).includes(p.name) ? `<div class="scene__live" data-depth="${p.depth}" data-seed="${n * 1.9}" data-group="${p.name}">${liveHtml(p.name)}</div>` : ''}`).join('')}
+    ${hasOverlay(p.name) ? `<div class="scene__live" data-depth="${p.depth}" data-seed="${n * 1.9}" data-group="${p.name}">${liveHtml(p.name)}</div>` : ''}`).join('')}
+    <div class="scene__lights" data-depth="-14" data-seed="0" aria-hidden="true">${bulbsHtml()}</div>
     <canvas class="scene__foam" aria-hidden="true"></canvas>
+    <svg class="sr-only" aria-hidden="true" focusable="false"><filter id="fogo-flui" x="-15%" y="-25%" width="130%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.055" numOctaves="2" seed="4" result="ruido">
+        <animate attributeName="baseFrequency" dur="2.6s" values="0.012 0.055;0.018 0.08;0.011 0.05;0.012 0.055" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></svg>
     <div class="scene__light" aria-hidden="true"></div>
     <canvas class="hero__embers" aria-hidden="true"></canvas>
   </div>` : ''}
