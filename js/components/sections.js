@@ -1,7 +1,7 @@
 // Cada seção da página é uma função: recebe os dados e devolve o HTML.
-import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js?v=6';
-import { icon, stars } from './ui.js?v=6';
-import { openStatus, hoursRows, hasDetailedHours } from './hours.js?v=6';
+import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js?v=7';
+import { icon, stars } from './ui.js?v=7';
+import { openStatus, hoursRows, hasDetailedHours } from './hours.js?v=7';
 
 const photos = (s) => s.gallery.filter((g) => g.src);
 const priceText = ({ min, max }) => (min != null && max != null ? `${formatPriceShort(min)} a ${formatPriceShort(max)}` : 'A informar');
@@ -35,7 +35,7 @@ const placeLine = (a) => [a.street, a.district, a.city].filter(Boolean).join(' �
 // posição de cada recorte (em % da arte), gerado junto com img/partes/*.webp
 const PART_BOX = {"costela": {"x": 0.0, "y": 39.583, "w": 70.486, "h": 39.043}, "gordao": {"x": 9.151, "y": 0.0, "w": 81.698, "h": 56.559}, "chopps": {"x": 63.232, "y": 34.568, "w": 36.768, "h": 39.043}, "placa-costela": {"x": 0.0, "y": 63.58, "w": 53.669, "h": 29.861}, "placa-chopp": {"x": 53.256, "y": 59.568, "w": 46.744, "h": 36.574}, "placa-local": {"x": 9.151, "y": 83.951, "w": 82.688, "h": 16.049}};
 const ART_PARTS = [
-  { name: 'fundo', depth: -14 },
+  { name: 'fundo', depth: 0 },
   { name: 'costela', depth: 12, box: PART_BOX['costela'] },
   { name: 'gordao', depth: 24, box: PART_BOX['gordao'] },
   { name: 'chopps', depth: 30, box: PART_BOX['chopps'] },
@@ -45,7 +45,7 @@ const ART_PARTS = [
 ];
 
 // Muda este número quando trocar as imagens da arte: força o navegador a baixar de novo.
-const ART_V = '5';
+const ART_V = '6';
 
 // Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
 const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
@@ -84,7 +84,7 @@ export function renderHero(s) {
       ? `<img class="scene__layer scene__part" src="img/partes/${p.name}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" data-depth="${p.depth}" data-seed="${n * 1.9}" style="left:${p.box.x}%;top:${p.box.y}%;width:${p.box.w}%;height:${p.box.h}%">`
       : `<div class="scene__layer scene__layer--${p.name}" data-depth="${p.depth}" data-seed="${n * 1.9}"><img src="${esc(baseSrc(hero.src))}" alt="${esc(hero.alt)}" fetchpriority="high" draggable="false"></div>`}
     ${hasOverlay(p.name) ? `<div class="scene__live" data-depth="${p.depth}" data-seed="${n * 1.9}" data-group="${p.name}">${liveHtml(p.name)}</div>` : ''}`).join('')}
-    <div class="scene__lights" data-depth="-14" data-seed="0" aria-hidden="true">${bulbsHtml()}</div>
+    <div class="scene__lights" data-depth="0" data-seed="0" aria-hidden="true">${bulbsHtml()}</div>
     <canvas class="scene__foam" aria-hidden="true"></canvas>
     <div class="scene__light" aria-hidden="true"></div>
     <canvas class="hero__embers" aria-hidden="true"></canvas>

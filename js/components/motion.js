@@ -1,7 +1,7 @@
 // Fundo de imagens que acompanha a página inteira + movimento de "folha"
 // nas imagens: balançam de leve sozinhas e inclinam/deslizam ao rolar.
-import { esc } from '../utils.js?v=6';
-import { reducedMotion } from './ui.js?v=6';
+import { esc } from '../utils.js?v=7';
+import { reducedMotion } from './ui.js?v=7';
 
 let rafId = null;
 let leaves = [];
@@ -99,7 +99,7 @@ export function setupScene(scene) {
   scene.addEventListener('pointerleave', () => { active = false; });
   window.addEventListener('deviceorientation', (e) => {
     if (e.gamma == null) return;
-    set(e.gamma / 20, (e.beta - 45) / 20);
+    set(e.gamma / 35, (e.beta - 45) / 35);
   });
 
   const loop = (now) => {
@@ -116,7 +116,7 @@ export function setupScene(scene) {
         const x = cx * depth * k;
         const y = cy * depth * k * 0.7 + bob * k;
         const rot = depth > 0 ? cx * depth * 0.035 + Math.sin(t * 0.8 + seed) * 0.25 : 0;
-        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)${depth < 0 ? ' scale(1.05)' : ''}`;
+        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)`;
       }
       for (const f of fires) f(t);
       // ---- peças vivas ----

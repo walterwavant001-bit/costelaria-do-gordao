@@ -407,3 +407,18 @@ main { overflow-x: clip; }
 /* fundo mais claro: sombra atrás dos textos das seções para continuar dando pra ler */
 .section__head { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9); }
 .section__head h2 { text-shadow: none; }
+
+/* celular em pé (tela mais alta que a arte): a arte enche a tela inteira,
+   cortando um pouco dos lados, e os botões ficam por cima, embaixo */
+@media (max-aspect-ratio: 1213/1296) {
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+  .scene { position: absolute; top: 0; left: 50%; width: auto; height: 100%; aspect-ratio: 1213 / 1296; translate: -50% 0; }
+  .scene::after { height: 30%; background: linear-gradient(transparent, rgba(11, 9, 7, 0.55) 55%, rgba(11, 9, 7, 0.92)); }
+  .hero__bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 12; gap: 10px; padding: 0 16px calc(18px + env(safe-area-inset-bottom)); justify-content: center; }
+  .hero__bar .chips { gap: 6px; justify-content: center; }
+  .hero__bar .chips li { padding: 6px 11px; font-size: 0.8rem; background: rgba(11, 9, 7, 0.55); }
+  .hero__cta { width: 100%; justify-content: center; flex-wrap: nowrap; gap: 8px; }
+  .hero__cta .btn { min-height: 44px; padding: 0 16px; font-size: 0.9rem; flex: 1 1 0; max-width: 200px; }
+  /* no celular fica só a cidade; horário e o resto aparecem mais embaixo na página */
+  .hero__bar .chips li:not(:first-child) { display: none; }
+}
