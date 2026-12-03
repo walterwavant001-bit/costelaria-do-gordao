@@ -104,8 +104,8 @@ export function setupScene(scene) {
   const loop = (now) => {
     const t = now / 1000;
     if (active && now - last > 3000) active = false;
-    const gx = active ? tx : Math.sin(t * 0.5) * 0.35;
-    const gy = active ? ty : Math.cos(t * 0.4) * 0.25;
+    const gx = active ? tx : Math.sin(t * 0.5) * 0.12;
+    const gy = active ? ty : Math.cos(t * 0.4) * 0.08;
     cx += (gx - cx) * 0.09; cy += (gy - cy) * 0.09;
     const r = scene.getBoundingClientRect();
     if (r.bottom > 0 && r.top < window.innerHeight && !document.hidden) {

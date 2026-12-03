@@ -45,7 +45,7 @@ const ART_PARTS = [
 ];
 
 // Muda este número quando trocar as imagens da arte: força o navegador a baixar de novo.
-const ART_V = '3';
+const ART_V = '4';
 
 // Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
 const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
@@ -58,11 +58,11 @@ const baseSrc = (src) => src.replace(/\.webp$/, `-base.webp?v=${ART_V}`);
 
 function fireHtml(group) {
   return Object.entries(FIRE).filter(([, f]) => f.group === group).map(([n, f], i) =>
-    `<img class="fire" src="img/fogo/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;animation-delay:${(-i * 0.37).toFixed(2)}s">`).join('');
+    `<img class="fire" src="img/fogo/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;animation-duration:${(2.4 + i * 0.35).toFixed(2)}s;animation-delay:${(-i * 0.9).toFixed(2)}s">`).join('');
 }
 
 function bulbsHtml() {
-  return BULBS.map((b, i) => `<span class="bulb" style="left:${b.x}%;top:${b.y}%;width:${Math.max(2.6, b.r * 7).toFixed(2)}%;--d:${(1.4 + ((i * 7) % 10) / 6).toFixed(2)}s;animation-delay:${(-((i * 13) % 17) / 6).toFixed(2)}s"></span>`).join('');
+  return BULBS.map((b, i) => `<span class="bulb" style="left:${b.x}%;top:${b.y}%;width:${Math.max(2.6, b.r * 7).toFixed(2)}%;--d:${(2.2 + ((i * 7) % 10) / 5).toFixed(2)}s;animation-delay:${(-((i * 13) % 17) / 6).toFixed(2)}s"></span>`).join('');
 }
 
 const hasOverlay = (group) => Object.values(LIVE_GROUP).includes(group) || Object.values(FIRE).some((f) => f.group === group);
@@ -86,12 +86,6 @@ export function renderHero(s) {
     ${hasOverlay(p.name) ? `<div class="scene__live" data-depth="${p.depth}" data-seed="${n * 1.9}" data-group="${p.name}">${liveHtml(p.name)}</div>` : ''}`).join('')}
     <div class="scene__lights" data-depth="-14" data-seed="0" aria-hidden="true">${bulbsHtml()}</div>
     <canvas class="scene__foam" aria-hidden="true"></canvas>
-    <svg class="sr-only" aria-hidden="true" focusable="false"><filter id="fogo-flui" x="-15%" y="-25%" width="130%" height="150%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.055" numOctaves="2" seed="4" result="ruido">
-        <animate attributeName="baseFrequency" dur="2.6s" values="0.012 0.055;0.018 0.08;0.011 0.05;0.012 0.055" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="18" xChannelSelector="R" yChannelSelector="G"/>
-    </filter></svg>
     <div class="scene__light" aria-hidden="true"></div>
     <canvas class="hero__embers" aria-hidden="true"></canvas>
   </div>` : ''}
