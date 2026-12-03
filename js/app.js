@@ -1,9 +1,9 @@
 // Página pública.
-import { getRepository, showDemoBanner } from './data/store.js?v=8';
-import * as S from './components/sections.js?v=8';
-import { setupReveal, animateCount, embers, toast, icon } from './components/ui.js?v=8';
-import { setupBackdrop, setupLeafMotion, setupScene } from './components/motion.js?v=8';
-import { ValidationError } from './utils.js?v=8';
+import { getRepository, showDemoBanner } from './data/store.js?v=9';
+import * as S from './components/sections.js?v=9';
+import { setupReveal, animateCount, embers, toast, icon } from './components/ui.js?v=9';
+import { setupBackdrop, setupLeafMotion, setupScene } from './components/motion.js?v=9';
+import { ValidationError } from './utils.js?v=9';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 let repo;
@@ -156,6 +156,8 @@ async function start() {
     repo = await getRepository();
     state = repo.get();
     render();
+    // virou o celular (em pé / deitado): troca entre a arte comprida e a larga
+    matchMedia('(max-aspect-ratio: 1213/1296)').addEventListener('change', () => render());
     showDemoBanner();
     setupLightbox();
     setupHeader();

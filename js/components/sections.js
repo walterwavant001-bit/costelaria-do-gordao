@@ -1,7 +1,7 @@
 // Cada seção da página é uma função: recebe os dados e devolve o HTML.
-import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js?v=8';
-import { icon, stars } from './ui.js?v=8';
-import { openStatus, hoursRows, hasDetailedHours } from './hours.js?v=8';
+import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js?v=9';
+import { icon, stars } from './ui.js?v=9';
+import { openStatus, hoursRows, hasDetailedHours } from './hours.js?v=9';
 
 const photos = (s) => s.gallery.filter((g) => g.src);
 const priceText = ({ min, max }) => (min != null && max != null ? `${formatPriceShort(min)} a ${formatPriceShort(max)}` : 'A informar');
@@ -45,15 +45,13 @@ const ART_PARTS = [
 ];
 
 // Muda este número quando trocar as imagens da arte: força o navegador a baixar de novo.
-const ART_V = '7';
+const ART_V = '8';
 
 // Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
 const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
 // Chamas recortadas (img/fogo) e lâmpadas acesas da arte, em %.
 const FIRE = {"fogo-esq": {"group": "fundo", "x": 0.0, "y": 3.086, "w": 23.908, "h": 35.494}, "fogo-topo": {"group": "gordao", "x": 58.12, "y": 0.0, "w": 17.312, "h": 7.716}, "fogo-emblema": {"group": "gordao", "x": 49.299, "y": 41.512, "w": 5.771, "h": 6.944}, "fogo-brasa": {"group": "costela", "x": 0.0, "y": 62.886, "w": 36.274, "h": 6.944}, "fogo-chao": {"group": "costela", "x": 46.991, "y": 70.988, "w": 13.603, "h": 7.33}};
 const BULBS = [{"x": 4.95, "y": 14.2, "r": 1.49}, {"x": 15.68, "y": 16.05, "r": 1.32}, {"x": 76.73, "y": 10.65, "r": 1.32}, {"x": 82.01, "y": 9.57, "r": 1.49}, {"x": 94.88, "y": 5.56, "r": 1.65}, {"x": 89.6, "y": 8.02, "r": 0.99}, {"x": 95.31, "y": 3.38, "r": 1.0}, {"x": 99.65, "y": 25.39, "r": 1.4}, {"x": 95.38, "y": 25.51, "r": 1.4}, {"x": 88.02, "y": 26.73, "r": 1.73}, {"x": 88.33, "y": 31.87, "r": 1.07}, {"x": 91.44, "y": 31.9, "r": 1.15}, {"x": 95.57, "y": 31.95, "r": 1.0}, {"x": 93.68, "y": 33.12, "r": 1.0}, {"x": 97.87, "y": 37.08, "r": 1.0}, {"x": 88.72, "y": 41.49, "r": 1.07}];
-// Teto com varais de luz que aparece em cima da arte no celular em pé.
-const SKY_BULBS = [{"x": 9.89, "y": 26.96}, {"x": 21.43, "y": 31.94}, {"x": 32.98, "y": 35.38}, {"x": 44.52, "y": 37.29}, {"x": 56.06, "y": 37.66}, {"x": 67.6, "y": 36.49}, {"x": 79.14, "y": 33.79}, {"x": 90.68, "y": 29.55}, {"x": 11.34, "y": 46.97}, {"x": 24.32, "y": 50.72}, {"x": 37.3, "y": 52.81}, {"x": 50.29, "y": 53.22}, {"x": 63.27, "y": 51.97}, {"x": 76.26, "y": 49.06}, {"x": 89.24, "y": 44.47}, {"x": 8.74, "y": 68.62}, {"x": 19.13, "y": 72.49}, {"x": 29.51, "y": 75.38}, {"x": 39.9, "y": 77.29}, {"x": 50.29, "y": 78.22}, {"x": 60.68, "y": 78.18}, {"x": 71.06, "y": 77.16}, {"x": 81.45, "y": 75.16}, {"x": 91.84, "y": 72.18}];
 const LIVE_GROUP = { costela: 'gordao', caneca: 'gordao', boca: 'gordao', 'copo-esq': 'chopps', 'copo-dir': 'chopps' };
 // arte sem a costela da mão, a caneca e os copos (as peças vivas vêm por cima)
 const baseSrc = (src) => src.replace(/\.webp$/, `-base.webp?v=${ART_V}`);
@@ -74,19 +72,38 @@ function liveHtml(group) {
     `<img class="live live--${n}" data-live="${n}" src="img/vivo/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;transform-origin:${b.ox}% ${b.oy}%">`).join('');
 }
 
+// Arte comprida do celular (feita pelo Walter): peças, fogo e lâmpadas medidas nela.
+const PHONE = {"w": 1021, "h": 1532, "src": "img/capa-celular.webp", "base": "img/celular/base.webp", "dir": "img/celular", "live": {"costela": {"x": 28.893, "y": 29.112, "w": 17.924, "h": 11.358, "ox": 22.73, "oy": 74.49}, "caneca": {"x": 56.905, "y": 33.551, "w": 14.104, "h": 9.138, "ox": 76.97, "oy": 59.14}, "boca": {"x": 48.874, "y": 33.159, "w": 8.325, "h": 3.851, "ox": 49.93, "oy": 18.74}, "copo-esq": {"x": 63.369, "y": 58.486, "w": 15.083, "h": 13.708, "ox": 47.4, "oy": 97.14}, "copo-dir": {"x": 77.571, "y": 58.943, "w": 14.789, "h": 13.251, "ox": 48.34, "oy": 97.04}}, "fire": {"fogo-esq": {"x": 5.485, "y": 30.679, "w": 20.764, "h": 21.867}, "fogo-topo": {"x": 55.828, "y": 28.721, "w": 14.985, "h": 4.765}, "fogo-emblema": {"x": 48.188, "y": 54.373, "w": 5.093, "h": 4.243}, "fogo-brasa": {"x": 5.583, "y": 67.624, "w": 31.44, "h": 4.243}, "fogo-chao": {"x": 46.327, "y": 72.52, "w": 11.753, "h": 4.504}}, "bulbs": [{"x": 49.9, "y": 0.05, "r": 2.0}, {"x": 49.9, "y": 1.5, "r": 2.55}, {"x": 25.97, "y": 2.29, "r": 2.84}, {"x": 73.7, "y": 2.22, "r": 2.45}, {"x": 88.49, "y": 6.24, "r": 2.94}, {"x": 11.53, "y": 5.34, "r": 2.0}, {"x": 11.51, "y": 6.28, "r": 2.64}, {"x": 98.05, "y": 13.7, "r": 2.0}, {"x": 9.51, "y": 14.17, "r": 2.0}, {"x": 90.4, "y": 14.45, "r": 2.0}, {"x": 17.37, "y": 16.64, "r": 2.0}, {"x": 82.39, "y": 16.78, "r": 2.0}, {"x": 25.06, "y": 18.39, "r": 2.0}, {"x": 74.69, "y": 18.45, "r": 2.0}, {"x": 32.71, "y": 19.66, "r": 2.0}, {"x": 66.01, "y": 19.89, "r": 2.0}, {"x": 3.35, "y": 20.14, "r": 2.0}, {"x": 96.54, "y": 20.14, "r": 2.0}, {"x": 40.94, "y": 20.53, "r": 2.0}, {"x": 57.57, "y": 20.64, "r": 2.0}, {"x": 49.15, "y": 20.83, "r": 2.0}, {"x": 10.72, "y": 22.09, "r": 2.0}, {"x": 89.2, "y": 22.06, "r": 2.0}, {"x": 18.35, "y": 23.68, "r": 2.0}, {"x": 81.29, "y": 23.66, "r": 2.0}, {"x": 26.15, "y": 24.95, "r": 2.0}, {"x": 73.48, "y": 24.9, "r": 2.0}, {"x": 33.87, "y": 25.82, "r": 2.0}, {"x": 65.4, "y": 25.81, "r": 2.0}, {"x": 41.61, "y": 26.36, "r": 2.0}, {"x": 57.36, "y": 26.38, "r": 2.0}, {"x": 49.44, "y": 26.56, "r": 2.0}, {"x": 87.65, "y": 32.65, "r": 2.94}, {"x": 89.33, "y": 32.17, "r": 2.0}, {"x": 3.94, "y": 35.65, "r": 2.15}, {"x": 12.29, "y": 37.49, "r": 2.06}, {"x": 87.57, "y": 45.12, "r": 2.0}, {"x": 82.21, "y": 45.88, "r": 2.0}, {"x": 88.33, "y": 47.07, "r": 2.0}, {"x": 82.56, "y": 48.62, "r": 2.0}, {"x": 85.84, "y": 49.09, "r": 2.0}, {"x": 88.42, "y": 49.1, "r": 2.0}, {"x": 82.03, "y": 50.07, "r": 2.0}, {"x": 13.1, "y": 50.34, "r": 2.0}, {"x": 90.22, "y": 50.81, "r": 2.0}, {"x": 14.45, "y": 51.93, "r": 2.84}, {"x": 98.24, "y": 52.62, "r": 2.0}, {"x": 13.1, "y": 52.9, "r": 2.0}, {"x": 14.58, "y": 53.36, "r": 2.74}, {"x": 81.38, "y": 53.47, "r": 2.0}, {"x": 85.39, "y": 53.84, "r": 2.0}, {"x": 82.3, "y": 54.37, "r": 2.0}, {"x": 97.18, "y": 54.25, "r": 2.0}, {"x": 98.3, "y": 55.13, "r": 2.0}, {"x": 12.48, "y": 55.31, "r": 2.0}], "foam": [[0.7777, 0.6038], [0.6189, 0.3435]], "twinkle": [[0.64, 0.59, 0.14, 0.12], [0.78, 0.59, 0.14, 0.12]]};
+
+/** Celular em pé: tela mais alta que a arte do computador. */
+export const isPhoneLayout = () => typeof matchMedia !== 'undefined' && matchMedia('(max-aspect-ratio: 1213/1296)').matches;
+
+function phoneScene(alt) {
+  const P = PHONE;
+  const fires = Object.entries(P.fire).map(([n, f], i) =>
+    `<canvas class="fire" data-fire="${P.dir}/${n}.webp?v=${ART_V}" data-seed="${i}" aria-hidden="true" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%"></canvas>`).join('');
+  const pieces = Object.entries(P.live).map(([n, b]) =>
+    `<img class="live live--${n}" data-live="${n}" src="${P.dir}/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;transform-origin:${b.ox}% ${b.oy}%">`).join('');
+  const bulbs = P.bulbs.map((b, i) => `<span class="bulb" style="left:${b.x}%;top:${b.y}%;width:${Math.max(2.4, b.r * 4).toFixed(2)}%;--d:${(2.2 + ((i * 7) % 10) / 5).toFixed(2)}s;animation-delay:${(-((i * 13) % 17) / 6).toFixed(2)}s"></span>`).join('');
+  return `
+  <div class="scene scene--celular" data-scene data-foam='${JSON.stringify(P.foam)}' data-twinkle='${JSON.stringify(P.twinkle)}' style="aspect-ratio:${P.w} / ${P.h}">
+    <div class="scene__layer scene__layer--fundo"><img src="${P.base}?v=${ART_V}" alt="${esc(alt)}" fetchpriority="high" draggable="false"></div>
+    <div class="scene__live" data-depth="0" data-seed="0">${fires}${pieces}</div>
+    <div class="scene__lights" data-depth="0" data-seed="0" aria-hidden="true">${bulbs}</div>
+    <canvas class="scene__foam" aria-hidden="true"></canvas>
+    <canvas class="hero__embers" aria-hidden="true"></canvas>
+  </div>`;
+}
+
 export function renderHero(s) {
   const i = s.info;
   const hero = s.gallery.find((g) => g.id === i.heroImageId && g.src);
   const status = openStatus(s.hours);
+  const phone = hero && isPhoneLayout();
   return `
-  ${hero ? `
-  <div class="hero__sky" aria-hidden="true">
-    <div class="hero__sky-art" style="background-image:url(img/teto-celular.webp?v=${ART_V})">
-      ${SKY_BULBS.map((b, i) => `<span class="bulb" style="left:${b.x}%;top:${b.y}%;width:9%;--d:${(2.2 + ((i * 7) % 10) / 5).toFixed(2)}s;animation-delay:${(-((i * 13) % 17) / 6).toFixed(2)}s"></span>`).join('')}
-    </div>
-    <canvas class="hero__embers hero__embers--sky"></canvas>
-  </div>
-  <div class="scene" data-scene>
+  ${phone ? phoneScene(hero.alt) : ''}
+  ${hero && !phone ? `
+  <div class="scene" data-scene data-foam='[[0.834,0.468],[0.648,0.095]]' data-twinkle='[[0.69,0.45,0.165,0.2],[0.824,0.455,0.165,0.2]]'>
     ${ART_PARTS.map((p, n) => `
     ${p.box
       ? `<img class="scene__layer scene__part" src="img/partes/${p.name}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" data-depth="${p.depth}" data-seed="${n * 1.9}" style="left:${p.box.x}%;top:${p.box.y}%;width:${p.box.w}%;height:${p.box.h}%">`

@@ -1,7 +1,7 @@
 // Fundo de imagens que acompanha a página inteira + movimento de "folha"
 // nas imagens: balançam de leve sozinhas e inclinam/deslizam ao rolar.
-import { esc } from '../utils.js?v=8';
-import { reducedMotion } from './ui.js?v=8';
+import { esc } from '../utils.js?v=9';
+import { reducedMotion } from './ui.js?v=9';
 
 let rafId = null;
 let leaves = [];
@@ -87,6 +87,8 @@ export function setupScene(scene) {
   const live = Object.fromEntries([...scene.querySelectorAll('[data-live]')].map((el) => [el.dataset.live, el]));
   const foam = foamCanvas(scene.querySelector('.scene__foam'));
   const fires = [...scene.querySelectorAll('[data-fire]')].map(setupFire).filter(Boolean);
+  const FOAM = JSON.parse(scene.dataset.foam || '[[0.834,0.468],[0.648,0.095]]');
+  const TWINKLE = JSON.parse(scene.dataset.twinkle || '[[0.69,0.45,0.165,0.2]]');
   const chopps = scene.querySelector('[data-group="chopps"]');
   const gordao = scene.querySelector('[data-group="gordao"]');
   let tx = 0, ty = 0, cx = 0, cy = 0, active = false, last = 0, lastP = 0;
@@ -135,11 +137,11 @@ export function setupScene(scene) {
       if (lastP < 0.7 && p >= 0.7) {
         const off = (el) => { const m = /translate3d\(([-\d.]+)px, ([-\d.]+)px/.exec(el?.style.transform || ''); return m ? [Number(m[1]), Number(m[2])] : [0, 0]; };
         const [ox, oy] = off(chopps); const [gx2, gy2] = off(gordao);
-        foam.burst(0.834, 0.468, ox, oy, 1);
-        foam.burst(0.648, 0.095, gx2, gy2 - 12 * k, 0.45);
+        foam.burst(FOAM[0][0], FOAM[0][1], ox, oy, 1);
+        foam.burst(FOAM[1][0], FOAM[1][1], gx2, gy2 - 12 * k, 0.45);
       }
       lastP = p;
-      foam.twinkle([0.69, 0.45, 0.165, 0.2], [0.824, 0.455, 0.165, 0.2]);
+      foam.twinkle(...TWINKLE);
       scene.style.setProperty('--lx', `${((cx + 1) * 50).toFixed(1)}%`);
       scene.style.setProperty('--ly', `${((cy + 1) * 50).toFixed(1)}%`);
     }

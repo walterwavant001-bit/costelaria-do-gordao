@@ -1,5 +1,5 @@
 // Cálculo de horário de funcionamento (usado na página e no painel).
-import { WEEKDAYS } from '../data/schema.js?v=8';
+import { WEEKDAYS } from '../data/schema.js?v=9';
 
 export function hasDetailedHours(hours) {
   return hours.some((h) => h.closed || (h.open && h.close));
