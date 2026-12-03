@@ -44,15 +44,18 @@ const ART_PARTS = [
   { name: 'placa-local', depth: 28, box: PART_BOX['placa-local'] },
 ];
 
+// Muda este número quando trocar as imagens da arte: força o navegador a baixar de novo.
+const ART_V = '2';
+
 // Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
 const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
 const LIVE_GROUP = { costela: 'gordao', caneca: 'gordao', boca: 'gordao', 'copo-esq': 'chopps', 'copo-dir': 'chopps' };
 // arte sem a costela da mão, a caneca e os copos (as peças vivas vêm por cima)
-const baseSrc = (src) => src.replace(/\.webp$/, '-base.webp');
+const baseSrc = (src) => src.replace(/\.webp$/, `-base.webp?v=${ART_V}`);
 
 function liveHtml(group) {
   return Object.entries(LIVE).filter(([n]) => LIVE_GROUP[n] === group).map(([n, b]) =>
-    `<img class="live live--${n}" data-live="${n}" src="img/vivo/${n}.webp" alt="" aria-hidden="true" draggable="false" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;transform-origin:${b.ox}% ${b.oy}%">`).join('');
+    `<img class="live live--${n}" data-live="${n}" src="img/vivo/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;transform-origin:${b.ox}% ${b.oy}%">`).join('');
 }
 
 export function renderHero(s) {
@@ -64,7 +67,7 @@ export function renderHero(s) {
   <div class="scene" data-scene>
     ${ART_PARTS.map((p, n) => `
     ${p.box
-      ? `<img class="scene__layer scene__part" src="img/partes/${p.name}.webp" alt="" aria-hidden="true" draggable="false" data-depth="${p.depth}" data-seed="${n * 1.9}" style="left:${p.box.x}%;top:${p.box.y}%;width:${p.box.w}%;height:${p.box.h}%">`
+      ? `<img class="scene__layer scene__part" src="img/partes/${p.name}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" data-depth="${p.depth}" data-seed="${n * 1.9}" style="left:${p.box.x}%;top:${p.box.y}%;width:${p.box.w}%;height:${p.box.h}%">`
       : `<div class="scene__layer scene__layer--${p.name}" data-depth="${p.depth}" data-seed="${n * 1.9}"><img src="${esc(baseSrc(hero.src))}" alt="${esc(hero.alt)}" fetchpriority="high" draggable="false"></div>`}
     ${Object.values(LIVE_GROUP).includes(p.name) ? `<div class="scene__live" data-depth="${p.depth}" data-seed="${n * 1.9}" data-group="${p.name}">${liveHtml(p.name)}</div>` : ''}`).join('')}
     <canvas class="scene__foam" aria-hidden="true"></canvas>
