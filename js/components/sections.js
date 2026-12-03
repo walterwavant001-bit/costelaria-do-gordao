@@ -45,7 +45,7 @@ const ART_PARTS = [
 ];
 
 // Muda este número quando trocar as imagens da arte: força o navegador a baixar de novo.
-const ART_V = '4';
+const ART_V = '5';
 
 // Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
 const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
@@ -58,7 +58,7 @@ const baseSrc = (src) => src.replace(/\.webp$/, `-base.webp?v=${ART_V}`);
 
 function fireHtml(group) {
   return Object.entries(FIRE).filter(([, f]) => f.group === group).map(([n, f], i) =>
-    `<img class="fire" src="img/fogo/${n}.webp?v=${ART_V}" alt="" aria-hidden="true" draggable="false" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;animation-duration:${(2.4 + i * 0.35).toFixed(2)}s;animation-delay:${(-i * 0.9).toFixed(2)}s">`).join('');
+    `<canvas class="fire" data-fire="img/fogo/${n}.webp?v=${ART_V}" data-seed="${i}" aria-hidden="true" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%"></canvas>`).join('');
 }
 
 function bulbsHtml() {

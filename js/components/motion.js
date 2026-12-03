@@ -85,6 +85,7 @@ export function setupScene(scene) {
   }));
   const live = Object.fromEntries([...scene.querySelectorAll('[data-live]')].map((el) => [el.dataset.live, el]));
   const foam = foamCanvas(scene.querySelector('.scene__foam'));
+  const fires = [...scene.querySelectorAll('[data-fire]')].map(setupFire).filter(Boolean);
   const chopps = scene.querySelector('[data-group="chopps"]');
   const gordao = scene.querySelector('[data-group="gordao"]');
   if (reducedMotion()) return;
@@ -117,6 +118,7 @@ export function setupScene(scene) {
         const rot = depth > 0 ? cx * depth * 0.035 + Math.sin(t * 0.8 + seed) * 0.25 : 0;
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)${depth < 0 ? ' scale(1.05)' : ''}`;
       }
+      for (const f of fires) f(t);
       // ---- peças vivas ----
       const T = 3.6, p = (t % T) / T;
       const apart = clinkCurve(p); // 1 = copos afastados, 0 = encostados, <0 = batendo
@@ -207,5 +209,33 @@ function foamCanvas(canvas) {
       parts.push({ kind: 'brilho', x: (ax + Math.random() * aw) * w, y: (ay + Math.random() * ah) * h, vx: 0, vy: -0.2 * s, g: 0, r: (5 + Math.random() * 9) * s, rot: Math.random() * 3, life: 1, decay: 0.025 });
       kick();
     },
+  };
+}
+
+/**
+ * Chama de verdade: desenha o recorte do fogo em faixas finas, cada faixa
+ * deslocada por uma onda que sobe. Embaixo quase parada, em cima dançando.
+ */
+function setupFire(canvas) {
+  const img = new Image();
+  const seed = Number(canvas.dataset.seed) * 1.7;
+  const ctx = canvas.getContext('2d');
+  let ready = false;
+  img.onload = () => { canvas.width = img.naturalWidth; canvas.height = img.naturalHeight; ready = true; };
+  img.src = canvas.dataset.fire;
+  return (t) => {
+    if (!ready) return;
+    const w = canvas.width, h = canvas.height;
+    const amp = Math.max(3, h * 0.03);
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = 0.9 + Math.sin(t * 2.3 + seed) * 0.05 + Math.sin(t * 5.1 + seed) * 0.05;
+    const band = 2;
+    for (let y = 0; y < h; y += band) {
+      const up = 1 - y / h;                       // 1 no topo, 0 embaixo
+      const k = Math.pow(up, 1.4);
+      const dx = (Math.sin(y * 0.045 - t * 5.2 + seed) * 0.65 + Math.sin(y * 0.11 - t * 8.3 + seed * 2) * 0.35) * amp * k;
+      const dy = Math.sin(t * 3.1 + y * 0.02 + seed) * amp * 0.35 * k;   // a ponta sobe e desce de leve
+      ctx.drawImage(img, 0, y, w, band, dx, y - dy, w, band + 1);
+    }
   };
 }
