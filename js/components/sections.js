@@ -1,7 +1,7 @@
 // Cada seção da página é uma função: recebe os dados e devolve o HTML.
-import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js?v=7';
-import { icon, stars } from './ui.js?v=7';
-import { openStatus, hoursRows, hasDetailedHours } from './hours.js?v=7';
+import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js?v=8';
+import { icon, stars } from './ui.js?v=8';
+import { openStatus, hoursRows, hasDetailedHours } from './hours.js?v=8';
 
 const photos = (s) => s.gallery.filter((g) => g.src);
 const priceText = ({ min, max }) => (min != null && max != null ? `${formatPriceShort(min)} a ${formatPriceShort(max)}` : 'A informar');
@@ -45,13 +45,15 @@ const ART_PARTS = [
 ];
 
 // Muda este número quando trocar as imagens da arte: força o navegador a baixar de novo.
-const ART_V = '6';
+const ART_V = '7';
 
 // Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
 const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
 // Chamas recortadas (img/fogo) e lâmpadas acesas da arte, em %.
 const FIRE = {"fogo-esq": {"group": "fundo", "x": 0.0, "y": 3.086, "w": 23.908, "h": 35.494}, "fogo-topo": {"group": "gordao", "x": 58.12, "y": 0.0, "w": 17.312, "h": 7.716}, "fogo-emblema": {"group": "gordao", "x": 49.299, "y": 41.512, "w": 5.771, "h": 6.944}, "fogo-brasa": {"group": "costela", "x": 0.0, "y": 62.886, "w": 36.274, "h": 6.944}, "fogo-chao": {"group": "costela", "x": 46.991, "y": 70.988, "w": 13.603, "h": 7.33}};
 const BULBS = [{"x": 4.95, "y": 14.2, "r": 1.49}, {"x": 15.68, "y": 16.05, "r": 1.32}, {"x": 76.73, "y": 10.65, "r": 1.32}, {"x": 82.01, "y": 9.57, "r": 1.49}, {"x": 94.88, "y": 5.56, "r": 1.65}, {"x": 89.6, "y": 8.02, "r": 0.99}, {"x": 95.31, "y": 3.38, "r": 1.0}, {"x": 99.65, "y": 25.39, "r": 1.4}, {"x": 95.38, "y": 25.51, "r": 1.4}, {"x": 88.02, "y": 26.73, "r": 1.73}, {"x": 88.33, "y": 31.87, "r": 1.07}, {"x": 91.44, "y": 31.9, "r": 1.15}, {"x": 95.57, "y": 31.95, "r": 1.0}, {"x": 93.68, "y": 33.12, "r": 1.0}, {"x": 97.87, "y": 37.08, "r": 1.0}, {"x": 88.72, "y": 41.49, "r": 1.07}];
+// Teto com varais de luz que aparece em cima da arte no celular em pé.
+const SKY_BULBS = [{"x": 9.89, "y": 26.96}, {"x": 21.43, "y": 31.94}, {"x": 32.98, "y": 35.38}, {"x": 44.52, "y": 37.29}, {"x": 56.06, "y": 37.66}, {"x": 67.6, "y": 36.49}, {"x": 79.14, "y": 33.79}, {"x": 90.68, "y": 29.55}, {"x": 11.34, "y": 46.97}, {"x": 24.32, "y": 50.72}, {"x": 37.3, "y": 52.81}, {"x": 50.29, "y": 53.22}, {"x": 63.27, "y": 51.97}, {"x": 76.26, "y": 49.06}, {"x": 89.24, "y": 44.47}, {"x": 8.74, "y": 68.62}, {"x": 19.13, "y": 72.49}, {"x": 29.51, "y": 75.38}, {"x": 39.9, "y": 77.29}, {"x": 50.29, "y": 78.22}, {"x": 60.68, "y": 78.18}, {"x": 71.06, "y": 77.16}, {"x": 81.45, "y": 75.16}, {"x": 91.84, "y": 72.18}];
 const LIVE_GROUP = { costela: 'gordao', caneca: 'gordao', boca: 'gordao', 'copo-esq': 'chopps', 'copo-dir': 'chopps' };
 // arte sem a costela da mão, a caneca e os copos (as peças vivas vêm por cima)
 const baseSrc = (src) => src.replace(/\.webp$/, `-base.webp?v=${ART_V}`);
@@ -78,6 +80,12 @@ export function renderHero(s) {
   const status = openStatus(s.hours);
   return `
   ${hero ? `
+  <div class="hero__sky" aria-hidden="true">
+    <div class="hero__sky-art" style="background-image:url(img/teto-celular.webp?v=${ART_V})">
+      ${SKY_BULBS.map((b, i) => `<span class="bulb" style="left:${b.x}%;top:${b.y}%;width:9%;--d:${(2.2 + ((i * 7) % 10) / 5).toFixed(2)}s;animation-delay:${(-((i * 13) % 17) / 6).toFixed(2)}s"></span>`).join('')}
+    </div>
+    <canvas class="hero__embers hero__embers--sky"></canvas>
+  </div>
   <div class="scene" data-scene>
     ${ART_PARTS.map((p, n) => `
     ${p.box

@@ -1,9 +1,9 @@
 // Página pública.
-import { getRepository, showDemoBanner } from './data/store.js?v=7';
-import * as S from './components/sections.js?v=7';
-import { setupReveal, animateCount, embers, toast, icon } from './components/ui.js?v=7';
-import { setupBackdrop, setupLeafMotion, setupScene } from './components/motion.js?v=7';
-import { ValidationError } from './utils.js?v=7';
+import { getRepository, showDemoBanner } from './data/store.js?v=8';
+import * as S from './components/sections.js?v=8';
+import { setupReveal, animateCount, embers, toast, icon } from './components/ui.js?v=8';
+import { setupBackdrop, setupLeafMotion, setupScene } from './components/motion.js?v=8';
+import { ValidationError } from './utils.js?v=8';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 let repo;
@@ -25,7 +25,7 @@ function render() {
     ['galeria', 'cardapio-wrap', 'avaliacoes', 'localizacao-wrap', 'contato', 'rodape']);
   setupLeafMotion();
   setupReveal();
-  embers($('.hero__embers'));
+  document.querySelectorAll('.hero__embers').forEach((c) => embers(c));
   setupScene($('[data-scene]'));
   countWhenVisible();
   bindMenuTabs();

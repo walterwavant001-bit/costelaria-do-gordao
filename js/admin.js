@@ -1,8 +1,8 @@
 // Painel de administração: cadastro e edição de tudo o que aparece na página.
-import { getRepository, showDemoBanner, isDemo } from './data/store.js?v=7';
-import { WEEKDAYS, IMAGE_KINDS, REVIEW_STATUS } from './data/schema.js?v=7';
-import { esc, formatPrice, formatDate, ValidationError } from './utils.js?v=7';
-import { toast, stars, icon } from './components/ui.js?v=7';
+import { getRepository, showDemoBanner, isDemo } from './data/store.js?v=8';
+import { WEEKDAYS, IMAGE_KINDS, REVIEW_STATUS } from './data/schema.js?v=8';
+import { esc, formatPrice, formatDate, ValidationError } from './utils.js?v=8';
+import { toast, stars, icon } from './components/ui.js?v=8';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

@@ -1,5 +1,5 @@
 // Peças pequenas reaproveitadas pela página e pelo painel.
-import { esc } from '../utils.js?v=7';
+import { esc } from '../utils.js?v=8';
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

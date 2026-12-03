@@ -1,7 +1,7 @@
 // Fundo de imagens que acompanha a página inteira + movimento de "folha"
 // nas imagens: balançam de leve sozinhas e inclinam/deslizam ao rolar.
-import { esc } from '../utils.js?v=7';
-import { reducedMotion } from './ui.js?v=7';
+import { esc } from '../utils.js?v=8';
+import { reducedMotion } from './ui.js?v=8';
 
 let rafId = null;
 let leaves = [];
