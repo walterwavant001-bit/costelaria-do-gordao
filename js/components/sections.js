@@ -44,18 +44,18 @@ const ART_PARTS = [
   { name: 'placa-local', depth: 28, box: PART_BOX['placa-local'] },
 ];
 
-// Versão da arte sem as letras (as letras vêm por cima, soltas).
-const cleanSrc = (src) => src.replace(/\.webp$/, '-limpa.webp');
+// Peças vivas da arte (recortes em img/vivo): posição e ponto de giro em %.
+const LIVE = {"costela": {"x": 27.123, "y": 0.694, "w": 20.61, "h": 18.21, "ox": 22.4, "oy": 74.58}, "caneca": {"x": 59.439, "y": 7.87, "w": 16.241, "h": 14.815, "ox": 76.65, "oy": 58.85}, "boca": {"x": 50.124, "y": 7.099, "w": 9.646, "h": 6.404, "ox": 49.57, "oy": 19.28}, "copo-esq": {"x": 69.002, "y": 44.522, "w": 16.406, "h": 22.299, "ox": 46.73, "oy": 97.92}, "copo-dir": {"x": 82.358, "y": 45.293, "w": 16.653, "h": 21.528, "ox": 47.52, "oy": 97.85}};
+const LIVE_GROUP = { costela: 'gordao', caneca: 'gordao', boca: 'gordao', 'copo-esq': 'chopps', 'copo-dir': 'chopps' };
+// arte sem a costela da mão, a caneca e os copos (as peças vivas vêm por cima)
+const baseSrc = (src) => src.replace(/\.webp$/, '-base.webp');
 
-/** Uma letra recortada da arte: mesma imagem, mostrando só o pedaço da letra. */
-function letterHtml(l, src) {
-  const bx = l.w >= 100 ? 0 : (l.x / (100 - l.w)) * 100;
-  const by = l.h >= 100 ? 0 : (l.y / (100 - l.h)) * 100;
-  const mask = `url(img/letras/${String(l.i).padStart(2, '0')}.png)`;
-  return `<span class="letter" data-letter="${l.i}" data-cx="${(l.x + l.w / 2).toFixed(2)}" data-cy="${(l.y + l.h / 2).toFixed(2)}" data-word="${esc(l.word)}" aria-hidden="true" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;background-image:url(${esc(src)});background-size:${(10000 / l.w).toFixed(3)}% ${(10000 / l.h).toFixed(3)}%;background-position:${bx.toFixed(3)}% ${by.toFixed(3)}%;-webkit-mask-image:${mask};mask-image:${mask}"></span>`;
+function liveHtml(group) {
+  return Object.entries(LIVE).filter(([n]) => LIVE_GROUP[n] === group).map(([n, b]) =>
+    `<img class="live live--${n}" data-live="${n}" src="img/vivo/${n}.webp" alt="" aria-hidden="true" draggable="false" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;transform-origin:${b.ox}% ${b.oy}%">`).join('');
 }
 
-export function renderHero(s, letters = []) {
+export function renderHero(s) {
   const i = s.info;
   const hero = s.gallery.find((g) => g.id === i.heroImageId && g.src);
   const status = openStatus(s.hours);
@@ -65,8 +65,9 @@ export function renderHero(s, letters = []) {
     ${ART_PARTS.map((p, n) => `
     ${p.box
       ? `<img class="scene__layer scene__part" src="img/partes/${p.name}.webp" alt="" aria-hidden="true" draggable="false" data-depth="${p.depth}" data-seed="${n * 1.9}" style="left:${p.box.x}%;top:${p.box.y}%;width:${p.box.w}%;height:${p.box.h}%">`
-      : `<div class="scene__layer scene__layer--${p.name}" data-depth="${p.depth}" data-seed="${n * 1.9}"><img src="${esc(letters.length ? cleanSrc(hero.src) : hero.src)}" alt="${esc(hero.alt)}" fetchpriority="high" draggable="false"></div>`}
-    ${letters.some((l) => l.part === p.name) ? `<div class="scene__letters" data-depth="${p.depth}" data-seed="${n * 1.9}">${letters.filter((l) => l.part === p.name).map((l) => letterHtml(l, hero.src)).join('')}</div>` : ''}`).join('')}
+      : `<div class="scene__layer scene__layer--${p.name}" data-depth="${p.depth}" data-seed="${n * 1.9}"><img src="${esc(baseSrc(hero.src))}" alt="${esc(hero.alt)}" fetchpriority="high" draggable="false"></div>`}
+    ${Object.values(LIVE_GROUP).includes(p.name) ? `<div class="scene__live" data-depth="${p.depth}" data-seed="${n * 1.9}" data-group="${p.name}">${liveHtml(p.name)}</div>` : ''}`).join('')}
+    <canvas class="scene__foam" aria-hidden="true"></canvas>
     <div class="scene__light" aria-hidden="true"></div>
     <canvas class="hero__embers" aria-hidden="true"></canvas>
   </div>` : ''}

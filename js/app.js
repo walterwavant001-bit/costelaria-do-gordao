@@ -8,11 +8,10 @@ import { ValidationError } from './utils.js';
 const $ = (sel, root = document) => root.querySelector(sel);
 let repo;
 let state;
-let letters = [];
 
 function render() {
   $('#nav').innerHTML = S.renderNav(state);
-  $('#inicio').innerHTML = S.renderHero(state, letters);
+  $('#inicio').innerHTML = S.renderHero(state);
   $('#galeria').innerHTML = S.renderGallery(state);
   $('#cardapio').innerHTML = S.renderMenu(state);
   $('#avaliacoes').innerHTML = S.renderReviews(state);
@@ -156,7 +155,6 @@ async function start() {
   try {
     repo = await getRepository();
     state = repo.get();
-    letters = await fetch('data/letras.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
     render();
     showDemoBanner();
     setupLightbox();
