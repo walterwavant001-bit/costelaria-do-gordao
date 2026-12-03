@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-06T23:20:42.974Z",
+  "info": {
+    "name": "Brasa 56",
+    "category": "Restaurante · Churrascaria",
+    "tagline": "Sabor, qualidade e boa companhia!",
+    "address": {
+      "street": "Rua da Emancipação, 56",
+      "district": "Centro",
+      "city": "Embu das Artes",
+      "state": "SP",
+      "cep": "06804-000"
+    },
+    "priceRange": {
+      "min": 40,
+      "max": 120
+    },
+    "rating": {
+      "average": 4.9,
+      "count": 49,
+      "source": "Nota e total informados pelo estabelecimento"
+    },
+    "instagram": {
+      "handle": "obrasa56",
+      "url": "https://www.instagram.com/obrasa56/"
+    },
+    "phone": "(11) 0000-0000",
+    "whatsapp": "",
+    "hoursNote": "Aberto até 23h",
+    "heroImageId": "img-grelhados"
+  },
+  "hours": [
+    {
+      "day": 0,
+      "open": "11:00",
+      "close": "17:00",
+      "closed": false
+    },
+    {
+      "day": 1,
+      "open": "",
+      "close": "",
+      "closed": true
+    },
+    {
+      "day": 2,
+      "open": "11:30",
+      "close": "23:00",
+      "closed": false
+    },
+    {
+      "day": 3,
+      "open": "11:30",
+      "close": "23:00",
+      "closed": false
+    },
+    {
+      "day": 4,
+      "open": "11:30",
+      "close": "23:00",
+      "closed": false
+    },
+    {
+      "day": 5,
+      "open": "11:30",
+      "close": "23:00",
+      "closed": false
+    },
+    {
+      "day": 6,
+      "open": "11:00",
+      "close": "23:00",
+      "closed": false
+    }
+  ],
+  "gallery": [
+    {
+      "id": "img-picanha",
+      "slot": "picanha",
+      "label": "Picanha na chapa",
+      "src": "img/picanha-fatiada.webp",
+      "alt": "Peça de carne grelhada sendo fatiada, com linguiça, salada, batatas e chope",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação do Brasa 56"
+    },
+    {
+      "id": "img-churrasco",
+      "slot": "churrasco",
+      "label": "Churrasco",
+      "src": "img/churrasco-espeto.webp",
+      "alt": "Carne no espeto sendo fatiada, com farofa, vinagrete, batatas e chope",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação do Brasa 56"
+    },
+    {
+      "id": "img-grelhados",
+      "slot": "grelhados",
+      "label": "Carnes grelhadas",
+      "src": "img/carnes-grelhadas.webp",
+      "alt": "Carnes grelhadas na chapa ao lado do fogo, com batatas, salada e chope",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação do Brasa 56"
+    },
+    {
+      "id": "img-acompanhamentos",
+      "slot": "acompanhamentos",
+      "label": "Acompanhamentos",
+      "src": null,
+      "alt": "Acompanhamentos",
+      "kind": "oficial",
+      "credit": ""
+    },
+    {
+      "id": "img-ambiente",
+      "slot": "ambiente",
+      "label": "Ambiente interno",
+      "src": null,
+      "alt": "Ambiente interno",
+      "kind": "oficial",
+      "credit": ""
+    },
+    {
+      "id": "img-fachada",
+      "slot": "fachada",
+      "label": "Fachada do restaurante",
+      "src": "img/fachada-arte.webp",
+      "alt": "Arte da fachada do Brasa 56 iluminada à noite, com mesas e churrasco",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação do Brasa 56"
+    }
+  ],
+  "menu": [
+    {
+      "id": "pratos-principais",
+      "name": "Pratos principais",
+      "items": [
+        {
+          "id": "item-mw5llbyk-wvi2be",
+          "name": "Picanha na chapa",
+          "description": "Picanha fatiada na chapa quente, arroz, farofa, vinagrete e fritas.",
+          "price": 119.9,
+          "serves": "2 pessoas",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyl-kl4zzl",
+          "name": "Prato executivo de fraldinha",
+          "description": "Fraldinha grelhada, arroz, feijão, salada e farofa.",
+          "price": 42.9,
+          "serves": "1 pessoa",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbym-ewtbhn",
+          "name": "Costela no bafo",
+          "description": "Costela assada lentamente, com mandioca cozida e vinagrete.",
+          "price": 89.9,
+          "serves": "2 pessoas",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbym-oubdpc",
+          "name": "Frango na brasa",
+          "description": "Sobrecoxa marinada na brasa, arroz, salada e batata rústica.",
+          "price": 39.9,
+          "serves": "1 pessoa",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "carnes",
+      "name": "Carnes",
+      "items": [
+        {
+          "id": "item-mw5llbyn-drukqr",
+          "name": "Picanha (500 g)",
+          "description": "Corte nobre grelhado no ponto de sua preferência.",
+          "price": 98,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyn-2ngmai",
+          "name": "Ancho (400 g)",
+          "description": "Corte do contrafilé com capa de gordura marmorizada.",
+          "price": 84,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyn-gzuuz8",
+          "name": "Maminha (500 g)",
+          "description": "Macia e suculenta, servida fatiada.",
+          "price": 69,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyn-7h1qr0",
+          "name": "Linguiça artesanal (300 g)",
+          "description": "Linguiça de pernil temperada na casa.",
+          "price": 34,
+          "serves": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "porcoes",
+      "name": "Porções",
+      "items": [
+        {
+          "id": "item-mw5llbyo-mifbeo",
+          "name": "Batata rústica",
+          "description": "Com alecrim e flor de sal.",
+          "price": 28,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyp-5gspek",
+          "name": "Mandioca frita",
+          "description": "Crocante por fora, macia por dentro.",
+          "price": 26,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyp-xrp9bg",
+          "name": "Pão de alho",
+          "description": "4 unidades na brasa.",
+          "price": 18,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyp-ta705g",
+          "name": "Farofa da casa",
+          "description": "Com bacon e ovos.",
+          "price": 16,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyq-aiqqpa",
+          "name": "Vinagrete",
+          "description": "",
+          "price": 12,
+          "serves": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "items": [
+        {
+          "id": "item-mw5llbyq-3gvmfu",
+          "name": "Chope (300 ml)",
+          "description": "",
+          "price": 13.9,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyy-a0zovy",
+          "name": "Caipirinha de limão",
+          "description": "Cachaça, limão e açúcar.",
+          "price": 24,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyz-wll4t5",
+          "name": "Refrigerante lata",
+          "description": "",
+          "price": 7,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyz-bdo1es",
+          "name": "Suco natural (500 ml)",
+          "description": "Laranja, limão ou abacaxi com hortelã.",
+          "price": 12,
+          "serves": "",
+          "available": true
+        },
+        {
+          "id": "item-mw5llbyz-bkl3ij",
+          "name": "Água mineral",
+          "description": "Com ou sem gás.",
+          "price": 5,
+          "serves": "",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-mw5llbz2-3v10ar",
+      "author": "Cliente de exemplo 3",
+      "rating": 4,
+      "text": "Comida excelente. No sábado à noite fica cheio, vale chegar cedo.",
+      "source": "Exemplo",
+      "date": "2026-11-06T23:20:42.974Z",
+      "status": "aprovada",
+      "createdAt": "2026-11-06T23:20:42.974Z"
+    },
+    {
+      "id": "rev-mw5llbz1-bpa2tv",
+      "author": "Cliente de exemplo 2",
+      "rating": 5,
+      "text": "Ambiente aconchegante, ótimo para ir com a família no domingo.",
+      "source": "Exemplo",
+      "date": "2026-11-06T23:20:42.973Z",
+      "status": "aprovada",
+      "createdAt": "2026-11-06T23:20:42.973Z"
+    },
+    {
+      "id": "rev-mw5llbz1-62uvxy",
+      "author": "Cliente de exemplo 1",
+      "rating": 5,
+      "text": "Picanha no ponto certo e atendimento muito atencioso. Voltaremos!",
+      "source": "Exemplo",
+      "date": "2026-11-06T23:20:42.973Z",
+      "status": "aprovada",
+      "createdAt": "2026-11-06T23:20:42.973Z"
+    }
+  ],
+  "demo": true
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Costelaria do Gordão · Costela de chão em Itapecerica da Serra</title>
+  <meta name="description" content="Costelaria do Gordão: costela de chão assada devagar no fogo e chopp em dobro, em Itapecerica da Serra – SP.">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Costelaria do Gordão · Itapecerica da Serra">
+  <meta property="og:description" content="Costela de chão e chopp em dobro em Itapecerica da Serra – SP.">
+  <meta property="og:type" content="restaurant">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Costelaria do Gordão",
+    "servesCuisine": "Churrasco",
+    "image": "img/capa-costelaria.webp",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Itapecerica da Serra",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-stage" id="bg-stage" aria-hidden="true"></div>
+  <a class="skip" href="#cardapio">Pular para o cardápio</a>
+  <header class="nav" id="nav"></header>
+
+  <main>
+    <section class="hero" id="inicio" aria-label="Apresentação"></section>
+    <section class="section container" id="galeria"></section>
+    <section class="section section--alt" id="cardapio-wrap"><div class="container" id="cardapio"></div></section>
+    <section class="section container" id="avaliacoes"></section>
+    <section class="section section--alt" id="localizacao-wrap"><div class="container" id="localizacao"></div></section>
+    <section class="section container" id="contato"></section>
+  </main>
+
+  <footer class="footer" id="rodape"></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="lightbox__close" type="button" aria-label="Fechar"></button>
+    <button class="lightbox__prev" type="button" aria-label="Foto anterior"></button>
+    <div class="lightbox__stage"></div>
+    <button class="lightbox__next" type="button" aria-label="Próxima foto"></button>
+  </div>
+
+  <div class="app-error" id="app-error" hidden>
+    <p>Não foi possível carregar a página. Recarregue para tentar de novo.</p>
+  </div>
+
+  <noscript><p class="app-error">Ative o JavaScript para ver a página da Costelaria do Gordão.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

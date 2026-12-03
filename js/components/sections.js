@@ -1,0 +1,255 @@
+// Cada seção da página é uma função: recebe os dados e devolve o HTML.
+import { esc, formatPrice, formatPriceShort, formatRating, fullAddress, mapsQuery, onlyDigits, formatDate } from '../utils.js';
+import { icon, stars } from './ui.js';
+import { openStatus, hoursRows, hasDetailedHours } from './hours.js';
+
+const photos = (s) => s.gallery.filter((g) => g.src);
+const priceText = ({ min, max }) => (min != null && max != null ? `${formatPriceShort(min)} a ${formatPriceShort(max)}` : 'A informar');
+
+function kindBadge(img) {
+  return img.kind === 'ilustrativa'
+    ? '<span class="badge badge--warn">Imagem ilustrativa</span>'
+    : '';
+}
+
+export function renderNav(s) {
+  return `
+  <a class="brand" href="#inicio" aria-label="${esc(s.info.name)} – início">
+    <span class="brand__mark">${icon('flame')}</span>
+    <span class="brand__name">${esc(s.info.name)}</span>
+  </a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#galeria">Galeria</a><a href="#cardapio">Cardápio</a>
+    <a href="#avaliacoes">Avaliações</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn--gold btn--sm" href="#localizacao">${icon('route')}<span>Como chegar</span></a>`;
+}
+
+const hasRating = (r) => r && r.average != null && r.count > 0;
+const hasInsta = (i) => Boolean(i.instagram && i.instagram.handle);
+const hasPrice = ({ min, max }) => min != null && max != null;
+const placeLine = (a) => [a.street, a.district, a.city].filter(Boolean).join(' · ') + (a.state ? ` – ${a.state}` : '');
+
+// Partes da arte do topo: cada uma é um recorte (em % da imagem) que se
+// move numa profundidade diferente quando o mouse passa.
+// posição de cada recorte (em % da arte), gerado junto com img/partes/*.webp
+const PART_BOX = {"costela": {"x": 0.0, "y": 39.583, "w": 70.486, "h": 39.043}, "gordao": {"x": 9.151, "y": 0.0, "w": 81.698, "h": 56.559}, "chopps": {"x": 63.232, "y": 34.568, "w": 36.768, "h": 39.043}, "placa-costela": {"x": 0.0, "y": 63.58, "w": 53.669, "h": 29.861}, "placa-chopp": {"x": 53.256, "y": 59.568, "w": 46.744, "h": 36.574}, "placa-local": {"x": 9.151, "y": 83.951, "w": 82.688, "h": 16.049}};
+const ART_PARTS = [
+  { name: 'fundo', depth: -14 },
+  { name: 'costela', depth: 12, box: PART_BOX['costela'] },
+  { name: 'gordao', depth: 24, box: PART_BOX['gordao'] },
+  { name: 'chopps', depth: 30, box: PART_BOX['chopps'] },
+  { name: 'placa-costela', depth: 34, box: PART_BOX['placa-costela'] },
+  { name: 'placa-chopp', depth: 38, box: PART_BOX['placa-chopp'] },
+  { name: 'placa-local', depth: 28, box: PART_BOX['placa-local'] },
+];
+
+// Versão da arte sem as letras (as letras vêm por cima, soltas).
+const cleanSrc = (src) => src.replace(/\.webp$/, '-limpa.webp');
+
+/** Uma letra recortada da arte: mesma imagem, mostrando só o pedaço da letra. */
+function letterHtml(l, src) {
+  const bx = l.w >= 100 ? 0 : (l.x / (100 - l.w)) * 100;
+  const by = l.h >= 100 ? 0 : (l.y / (100 - l.h)) * 100;
+  const mask = `url(img/letras/${String(l.i).padStart(2, '0')}.png)`;
+  return `<span class="letter" data-letter="${l.i}" data-cx="${(l.x + l.w / 2).toFixed(2)}" data-cy="${(l.y + l.h / 2).toFixed(2)}" data-word="${esc(l.word)}" aria-hidden="true" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%;background-image:url(${esc(src)});background-size:${(10000 / l.w).toFixed(3)}% ${(10000 / l.h).toFixed(3)}%;background-position:${bx.toFixed(3)}% ${by.toFixed(3)}%;-webkit-mask-image:${mask};mask-image:${mask}"></span>`;
+}
+
+export function renderHero(s, letters = []) {
+  const i = s.info;
+  const hero = s.gallery.find((g) => g.id === i.heroImageId && g.src);
+  const status = openStatus(s.hours);
+  return `
+  ${hero ? `
+  <div class="scene" data-scene>
+    ${ART_PARTS.map((p, n) => `
+    ${p.box
+      ? `<img class="scene__layer scene__part" src="img/partes/${p.name}.webp" alt="" aria-hidden="true" draggable="false" data-depth="${p.depth}" data-seed="${n * 1.9}" style="left:${p.box.x}%;top:${p.box.y}%;width:${p.box.w}%;height:${p.box.h}%">`
+      : `<div class="scene__layer scene__layer--${p.name}" data-depth="${p.depth}" data-seed="${n * 1.9}"><img src="${esc(letters.length ? cleanSrc(hero.src) : hero.src)}" alt="${esc(hero.alt)}" fetchpriority="high" draggable="false"></div>`}
+    ${letters.some((l) => l.part === p.name) ? `<div class="scene__letters" data-depth="${p.depth}" data-seed="${n * 1.9}">${letters.filter((l) => l.part === p.name).map((l) => letterHtml(l, hero.src)).join('')}</div>` : ''}`).join('')}
+    <div class="scene__light" aria-hidden="true"></div>
+    <canvas class="hero__embers" aria-hidden="true"></canvas>
+  </div>` : ''}
+  <h1 class="sr-only">${esc(i.name)}</h1>
+  <div class="hero__bar container">
+    <ul class="chips">
+      <li>${icon('pin')} ${esc(placeLine(i.address))}</li>
+      ${hasPrice(i.priceRange) ? `<li>${icon('tag')} ${esc(priceText(i.priceRange))} por pessoa</li>` : ''}
+      <li class="${status ? (status.open ? 'is-open' : 'is-closed') : ''}">${icon('clock')} ${esc(status ? status.label : i.hoursNote || 'Horário a confirmar')}</li>
+    </ul>
+    <div class="hero__cta">
+      <a class="btn btn--gold" href="#cardapio">Ver cardápio</a>
+      ${hasInsta(i)
+        ? `<a class="btn btn--ghost" href="${esc(i.instagram.url)}" target="_blank" rel="noopener">${icon('insta')}<span>@${esc(i.instagram.handle)}</span></a>`
+        : `<a class="btn btn--ghost" href="#localizacao">${icon('route')}<span>Como chegar</span></a>`}
+    </div>
+  </div>`;
+}
+
+export function renderGallery(s) {
+  const items = s.gallery.filter((g) => g.id !== s.info.heroImageId);
+  const tiles = items.map((g, idx) => g.src
+    ? `<figure class="tile reveal" data-idx="${idx}" data-leaf="tile" data-seed="${idx * 1.3}">
+        <button class="tile__btn" type="button" data-open="${esc(g.id)}" aria-label="Ampliar: ${esc(g.label)}">
+          <img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">
+        </button>
+        <figcaption><span>${esc(g.label)}</span>${kindBadge(g)}</figcaption>
+      </figure>`
+    : `<figure class="tile tile--empty reveal" data-leaf="tile" data-seed="${idx * 1.3}">
+        <div class="tile__ph">${icon('camera')}<span>Foto em breve</span></div>
+        <figcaption><span>${esc(g.label)}</span></figcaption>
+      </figure>`).join('');
+  const missing = items.filter((g) => !g.src).length;
+  return `
+  <header class="section__head reveal">
+    <p class="eyebrow">Galeria</p>
+    <h2>Do fogo de chão para a mesa</h2>
+    ${missing ? `<p class="muted">As fotos oficiais da casa estão chegando.${hasInsta(s.info) ? ` Enquanto isso, veja as publicações no <a href="${esc(s.info.instagram.url)}" target="_blank" rel="noopener">Instagram @${esc(s.info.instagram.handle)}</a>.` : ''}</p>` : ''}
+  </header>
+  <div class="gallery">${tiles}</div>`;
+}
+
+export function renderMenu(s) {
+  const cats = s.menu;
+  const total = cats.reduce((n, c) => n + c.items.length, 0);
+  const tabs = cats.map((c, i) => `<button class="tab ${i === 0 ? 'is-active' : ''}" role="tab" type="button" aria-selected="${i === 0}" aria-controls="cat-${esc(c.id)}" id="tab-${esc(c.id)}" data-tab="${esc(c.id)}">${esc(c.name)}<span class="tab__n">${c.items.length}</span></button>`).join('');
+  const panels = cats.map((c, i) => `
+    <div class="menu__panel ${i === 0 ? 'is-active' : ''}" role="tabpanel" id="cat-${esc(c.id)}" aria-labelledby="tab-${esc(c.id)}" ${i === 0 ? '' : 'hidden'}>
+      ${c.items.length ? `<ul class="dishes">${c.items.map((it) => `
+        <li class="dish ${it.available ? '' : 'is-off'}">
+          <div class="dish__main">
+            <h3>${esc(it.name)}</h3>
+            ${it.description ? `<p>${esc(it.description)}</p>` : ''}
+            ${it.serves ? `<span class="dish__meta">Serve ${esc(it.serves)}</span>` : ''}
+          </div>
+          <span class="dish__line" aria-hidden="true"></span>
+          <span class="dish__price">${it.available ? (formatPrice(it.price) || 'Consulte') : 'Indisponível'}</span>
+        </li>`).join('')}</ul>`
+      : `<div class="empty">${icon('flame')}<p>Itens de <strong>${esc(c.name)}</strong> em atualização.</p></div>`}
+    </div>`).join('');
+  return `
+  <header class="section__head reveal">
+    <p class="eyebrow">Cardápio</p>
+    <h2>O que sai do nosso fogo</h2>
+    <p class="muted">Faixa de preço: ${esc(priceText(s.info.priceRange))} por pessoa.${total ? '' : ' O cardápio completo será publicado em breve.'}</p>
+  </header>
+  <div class="menu card reveal">
+    <div class="tabs" role="tablist" aria-label="Categorias do cardápio">${tabs}</div>
+    ${panels}
+  </div>`;
+}
+
+export function renderReviews(s) {
+  const r = s.info.rating;
+  const list = s.reviews.filter((x) => x.status === 'aprovada');
+  return `
+  <header class="section__head reveal">
+    <p class="eyebrow">Avaliações</p>
+    <h2>Quem provou, recomenda</h2>
+  </header>
+  <div class="reviews">
+    <aside class="score card reveal">
+      ${hasRating(r) ? `<span class="score__num" data-count="${r.average}">${formatRating(r.average)}</span>
+      ${stars(r.average, { size: 'stars--lg' })}
+      <p><strong>${r.count}</strong> avaliações</p>
+      <p class="muted small">${esc(r.source)}</p>` : `${stars(5, { size: 'stars--lg' })}
+      <p><strong>Seja o primeiro a avaliar</strong></p>
+      <p class="muted small">Provou a costela? Conta pra gente aqui ao lado.</p>`}
+    </aside>
+    <div class="reviews__list">
+      ${list.length ? list.map((x) => `
+        <article class="review card reveal">
+          <header><strong>${esc(x.author)}</strong>${stars(x.rating)}</header>
+          <p>${esc(x.text)}</p>
+          <footer class="muted small">${esc(x.source)} · ${esc(formatDate(x.date))}</footer>
+        </article>`).join('')
+      : `<div class="empty card reveal">${icon('chat')}<p>Os comentários dos clientes aparecerão aqui.</p></div>`}
+    </div>
+    <form class="review-form card reveal" id="review-form" novalidate>
+      <h3>Deixe sua avaliação</h3>
+      <fieldset class="rate" aria-label="Sua nota">
+        ${[5, 4, 3, 2, 1].map((n) => `<input type="radio" id="rate-${n}" name="rating" value="${n}"><label for="rate-${n}" title="${n} estrela${n > 1 ? 's' : ''}">${icon('star')}</label>`).join('')}
+      </fieldset>
+      <label class="field"><span>Seu nome</span><input name="author" maxlength="60" autocomplete="name" required></label>
+      <label class="field"><span>Comentário</span><textarea name="text" rows="3" maxlength="800" required></textarea></label>
+      <p class="form-error" aria-live="assertive"></p>
+      <button class="btn btn--gold" type="submit">Enviar avaliação</button>
+      <p class="muted small">Sua avaliação passa por moderação antes de aparecer.</p>
+    </form>
+  </div>`;
+}
+
+export function renderLocation(s) {
+  const a = s.info.address;
+  const q = mapsQuery(a);
+  return `
+  <header class="section__head reveal">
+    <p class="eyebrow">Localização</p>
+    <h2>Em ${esc(a.city)}</h2>
+  </header>
+  <div class="location">
+    <div class="map card reveal">
+      <iframe title="Mapa: ${esc(fullAddress(a))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=${q}&output=embed"></iframe>
+    </div>
+    <div class="address card reveal">
+      ${icon('pin')}
+      <h3>${esc(a.street || `${a.city} – ${a.state}`)}</h3>
+      ${a.street ? `<p>${esc([a.district, a.city].filter(Boolean).join(' · '))} – ${esc(a.state)}</p>` : '<p class="muted">Endereço completo a confirmar.</p>'}
+      ${a.cep ? `<p class="muted">CEP ${esc(a.cep)}</p>` : ''}
+      <div class="address__cta">
+        <a class="btn btn--gold" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${icon('route')}<span>Traçar rota</span></a>
+        <a class="btn btn--ghost" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+export function renderContact(s) {
+  const i = s.info;
+  const wa = onlyDigits(i.whatsapp);
+  const tel = onlyDigits(i.phone);
+  const detailed = hasDetailedHours(s.hours);
+  const status = openStatus(s.hours);
+  return `
+  <header class="section__head reveal">
+    <p class="eyebrow">Contato</p>
+    <h2>Fale com a ${esc(i.name)}</h2>
+  </header>
+  <div class="contact">
+    <div class="card contact__card reveal">
+      <h3>Fale com a gente</h3>
+      <div class="contact__btns">
+        ${wa ? `<a class="btn btn--gold" href="https://wa.me/${wa.startsWith('55') ? wa : `55${wa}`}" target="_blank" rel="noopener">${icon('chat')}<span>WhatsApp</span></a>` : ''}
+        ${hasInsta(i) ? `<a class="btn ${wa ? 'btn--ghost' : 'btn--gold'}" href="https://ig.me/m/${esc(i.instagram.handle)}" target="_blank" rel="noopener">${icon('chat')}<span>Mensagem no Instagram</span></a>` : ''}
+        ${!wa && !tel && !hasInsta(i) ? '<p class="muted">WhatsApp e telefone a confirmar.</p>' : ''}
+        ${tel ? `<a class="btn btn--ghost" href="tel:+55${tel.replace(/^55/, '')}">${icon('phone')}<span>${esc(i.phone)}</span></a>` : ''}
+      </div>
+      <ul class="contact__list">
+        ${hasInsta(i) ? `<li>${icon('insta')} <a href="${esc(i.instagram.url)}" target="_blank" rel="noopener">@${esc(i.instagram.handle)}</a></li>` : ''}
+        <li>${icon('phone')} ${tel ? esc(i.phone) : '<span class="muted">Telefone a confirmar</span>'}</li>
+        <li>${icon('pin')} ${esc(fullAddress(i.address))}</li>
+      </ul>
+    </div>
+    <div class="card hours reveal">
+      <h3>${icon('clock')} Horário de funcionamento</h3>
+      ${status ? `<p class="status ${status.open ? 'is-open' : 'is-closed'}"><span class="dot"></span>${esc(status.label)}</p>` : ''}
+      ${detailed
+        ? `<dl class="hours__list">${hoursRows(s.hours).map((r) => `<div class="${r.today ? 'is-today' : ''}"><dt>${esc(r.day)}</dt><dd>${esc(r.value)}</dd></div>`).join('')}</dl>`
+        : `<p class="hours__note">${esc(i.hoursNote || 'Horário a confirmar')}</p><p class="muted small">Horário por dia da semana a confirmar. Na dúvida, chame antes de ir.</p>`}
+    </div>
+  </div>`;
+}
+
+export function renderFooter(s) {
+  return `
+  <div class="container footer__in">
+    <div class="brand">${icon('flame')}<span class="brand__name">${esc(s.info.name)}</span></div>
+    <p class="muted small">${esc(fullAddress(s.info.address))}</p>
+    <p class="muted small">© ${new Date().getFullYear()} ${esc(s.info.name)}</p>
+  </div>`;
+}
+
+export function renderLightboxItem(img) {
+  return `<img src="${esc(img.src)}" alt="${esc(img.alt)}"><p>${esc(img.label)} ${kindBadge(img)}${img.credit ? ` <span class="muted small">· ${esc(img.credit)}</span>` : ''}</p>`;
+}

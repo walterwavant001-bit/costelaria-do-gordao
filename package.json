@@ -1,0 +1,9 @@
+{
+  "name": "costelaria-do-gordao",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 5656",
+    "test": "node --test tests/repository.test.mjs"
+  }
+}

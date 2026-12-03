@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T13:17:21.070156Z",
+  "info": {
+    "name": "Costelaria do Gordão",
+    "category": "Costelaria · Churrascaria",
+    "tagline": "Costela de chão, assada devagar no fogo. E o chopp vem em dobro.",
+    "address": {
+      "street": "",
+      "district": "",
+      "city": "Itapecerica da Serra",
+      "state": "SP",
+      "cep": ""
+    },
+    "priceRange": {
+      "min": null,
+      "max": null
+    },
+    "rating": {
+      "average": null,
+      "count": 0,
+      "source": ""
+    },
+    "instagram": {
+      "handle": "",
+      "url": ""
+    },
+    "phone": "",
+    "whatsapp": "",
+    "hoursNote": "",
+    "heroImageId": "img-capa"
+  },
+  "hours": [
+    {
+      "day": 0,
+      "open": "",
+      "close": "",
+      "closed": false
+    },
+    {
+      "day": 1,
+      "open": "",
+      "close": "",
+      "closed": false
+    },
+    {
+      "day": 2,
+      "open": "",
+      "close": "",
+      "closed": false
+    },
+    {
+      "day": 3,
+      "open": "",
+      "close": "",
+      "closed": false
+    },
+    {
+      "day": 4,
+      "open": "",
+      "close": "",
+      "closed": false
+    },
+    {
+      "day": 5,
+      "open": "",
+      "close": "",
+      "closed": false
+    },
+    {
+      "day": 6,
+      "open": "",
+      "close": "",
+      "closed": false
+    }
+  ],
+  "gallery": [
+    {
+      "id": "img-capa",
+      "slot": "capa",
+      "label": "Costela de chão · Chopp em dobro",
+      "src": "img/capa-costelaria.webp",
+      "alt": "Arte da Costelaria do Gordão: o Gordão segurando costela e chopp, costela de chão na brasa e dois copos de chopp",
+      "kind": "oficial",
+      "credit": "Arte de divulgação da Costelaria do Gordão"
+    },
+    {
+      "id": "img-picanha",
+      "slot": "picanha",
+      "label": "Picanha na chapa",
+      "src": "img/picanha-fatiada.webp",
+      "alt": "Peça de carne grelhada sendo fatiada, com linguiça, salada, batatas e chope",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação"
+    },
+    {
+      "id": "img-churrasco",
+      "slot": "churrasco",
+      "label": "Churrasco",
+      "src": "img/churrasco-espeto.webp",
+      "alt": "Carne no espeto sendo fatiada, com farofa, vinagrete, batatas e chope",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação"
+    },
+    {
+      "id": "img-grelhados",
+      "slot": "grelhados",
+      "label": "Carnes grelhadas",
+      "src": "img/carnes-grelhadas.webp",
+      "alt": "Carnes grelhadas na chapa ao lado do fogo, com batatas, salada e chope",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação"
+    },
+    {
+      "id": "img-acompanhamentos",
+      "slot": "acompanhamentos",
+      "label": "Acompanhamentos",
+      "src": null,
+      "alt": "Acompanhamentos",
+      "kind": "oficial",
+      "credit": ""
+    },
+    {
+      "id": "img-ambiente",
+      "slot": "ambiente",
+      "label": "Ambiente interno",
+      "src": null,
+      "alt": "Ambiente interno",
+      "kind": "oficial",
+      "credit": ""
+    },
+    {
+      "id": "img-fachada",
+      "slot": "fachada",
+      "label": "Fachada do restaurante",
+      "src": "img/fachada-arte.webp",
+      "alt": "Arte de fachada de churrascaria iluminada à noite, com mesas e churrasco",
+      "kind": "ilustrativa",
+      "credit": "Arte de divulgação"
+    }
+  ],
+  "menu": [
+    {
+      "id": "pratos-principais",
+      "name": "Pratos principais",
+      "items": []
+    },
+    {
+      "id": "carnes",
+      "name": "Carnes",
+      "items": []
+    },
+    {
+      "id": "porcoes",
+      "name": "Porções",
+      "items": []
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "items": []
+    }
+  ],
+  "reviews": []
+}
